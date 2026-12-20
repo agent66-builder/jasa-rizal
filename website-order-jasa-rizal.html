@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Jasa Rizal — Transkrip, Copywriting &amp; Bot Telegram</title>
+<meta name="description" content="Order jasa transkrip wawancara, copywriting UMKM, dan bot Telegram custom. Harga jelas, DP 50%, pengerjaan 1–3 hari." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface2:#eaf0ea; --ink:#12241c; --muted:#52665b;
+    --line:#d7e0d8; --brand:#0c5c46; --brand-ink:#ffffff; --accent:#e8a020; --accent-soft:#fdf0d3;
+    --wa:#128c4b; --wa-ink:#ffffff; --chip:#e3ede4; --shadow:0 14px 34px rgba(18,36,28,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --surface:#16211c; --surface2:#1c2a23; --ink:#e9f2ec; --muted:#a3b8ab;
+      --line:#2a3b32; --brand:#2ea37c; --brand-ink:#07130e; --accent:#f2b53a; --accent-soft:#33270e;
+      --wa:#1fae5c; --wa-ink:#04150a; --chip:#22332a; --shadow:0 14px 34px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  @media (min-width:900px){ body{padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))} }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:var(--brand)}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 0 30px}
+  .hero-grid{display:grid;gap:30px}
+  @media (min-width:900px){ .hero{padding:64px 0 44px} .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;gap:48px} }
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--brand);
+    font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--wa)}
+  .hero h1{font-size:clamp(2rem,6.2vw,3.3rem);font-weight:800;margin:18px 0 14px}
+  .hero h1 .hl{color:var(--brand);box-shadow:inset 0 -.32em 0 var(--accent-soft)}
+  .hero .lead{color:var(--muted);font-size:1.06rem;max-width:34rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;
+    padding:12px 24px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;
+    font:inherit;font-weight:800;font-size:1rem;transition:transform .15s ease, filter .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-wa{background:var(--wa);color:var(--wa-ink)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn-brand{background:var(--brand);color:var(--brand-ink)}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;color:var(--muted);font-size:.92rem;font-weight:600}
+  .hero-points span::before{content:"✓ ";color:var(--wa);font-weight:800}
+
+  /* chat mock */
+  .phone{background:var(--surface);border:1.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;max-width:430px;width:100%;justify-self:center}
+  .phone-head{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--brand);color:#fff}
+  @media (prefers-color-scheme: dark){ .phone-head{color:#07130e} }
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#3a2703;
+    display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none}
+  .phone-head b{display:block;font-size:.98rem;line-height:1.2}
+  .phone-head small{opacity:.85;font-size:.8rem}
+  .chat{padding:18px;display:grid;gap:10px;background:var(--surface2)}
+  .bubble{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.93rem;background:var(--surface);border:1px solid var(--line)}
+  .bubble.me{justify-self:end;background:#d9f2e2;border-color:#bfe6cd;color:#0d2b1a;border-bottom-right-radius:5px}
+  .bubble.them{border-bottom-left-radius:5px}
+  @media (prefers-color-scheme: dark){ .bubble.me{background:#14402a;border-color:#1d5c3c;color:#dff5e7} }
+  .bubble .price{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .chat-note{padding:12px 18px;font-size:.82rem;color:var(--muted);text-align:center;background:var(--surface2)}
+
+  /* ---------- Sections ---------- */
+  section{padding:34px 0}
+  .sec-head{max-width:40rem;margin-bottom:22px}
+  .sec-head h2{font-size:clamp(1.55rem,4.5vw,2.15rem);font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:8px}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .tab{min-height:46px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .panel[hidden]{display:none}
+  .panel-intro{display:grid;gap:8px;margin-bottom:18px;max-width:44rem}
+  .panel-intro h3{font-size:1.3rem;font-weight:800}
+  .panel-intro p{color:var(--muted)}
+  .free-note{display:inline-block;background:var(--accent-soft);color:var(--ink);font-weight:700;
+    font-size:.9rem;padding:8px 14px;border-radius:10px}
+
+  .cards{display:grid;gap:16px}
+  @media (min-width:760px){ .cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))} }
+  .card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card.pop{border-color:var(--brand);box-shadow:var(--shadow)}
+  .card .tag{align-self:flex-start;background:var(--accent);color:#3a2703;font-size:.75rem;font-weight:800;
+    padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+  .card h4{margin:0;font-size:1.08rem;font-weight:800}
+  .card .price{font-family:"IBM Plex Mono",monospace;font-size:1.45rem;font-weight:600;color:var(--brand)}
+  .card .price small{font-size:.85rem;color:var(--muted);font-family:"Plus Jakarta Sans",sans-serif;font-weight:600}
+  .card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;color:var(--muted);font-size:.94rem}
+  .card ul li{padding-left:22px;position:relative}
+  .card ul li::before{content:"✓";position:absolute;left:0;color:var(--wa);font-weight:800}
+  .card .pick{margin-top:auto;padding-top:8px}
+  .card .pick button{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--brand);
+    background:transparent;color:var(--brand);font:inherit;font-weight:800;cursor:pointer}
+  .card.pop .pick button{background:var(--brand);color:var(--brand-ink)}
+  .mini-list{margin-top:16px;color:var(--muted);font-size:.94rem;display:grid;gap:6px}
+  .mini-list b{color:var(--ink)}
+
+  /* estimator */
+  .estimator{margin-top:20px;background:var(--surface);border:1.5px dashed var(--brand);border-radius:var(--radius);padding:22px}
+  .estimator h4{margin:0 0 4px;font-size:1.05rem;font-weight:800}
+  .estimator p{color:var(--muted);font-size:.93rem}
+  .est-grid{display:grid;gap:16px;margin-top:16px}
+  @media (min-width:760px){ .est-grid{grid-template-columns:1fr 1fr auto;align-items:end} }
+  label.f{display:grid;gap:7px;font-weight:700;font-size:.92rem}
+  label.f small{font-weight:500;color:var(--muted)}
+  input[type="text"],input[type="number"],input[type="date"],select,textarea{
+    width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--bg);color:var(--ink);font:inherit;font-size:1rem}
+  textarea{min-height:104px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2.5px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  .seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+  .seg button{flex:1;min-height:48px;border:0;background:var(--bg);color:var(--muted);font:inherit;font-weight:700;cursor:pointer;padding:8px}
+  .seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+  .check{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;cursor:pointer}
+  .check input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+  .est-out{background:var(--surface2);border-radius:14px;padding:16px 20px;text-align:left;min-width:190px}
+  .est-out small{color:var(--muted);font-weight:600;display:block}
+  .est-out .total{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:600;color:var(--brand)}
+  .est-out .dp{font-size:.88rem;color:var(--muted)}
+
+  /* sample */
+  .sample{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}
+  .sample h4{margin:0 0 10px;font-size:1rem;font-weight:800}
+  .sample blockquote{margin:0;color:var(--muted);font-size:.96rem;display:grid;gap:10px}
+  .sample .ts{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--brand);font-weight:600}
+  .sample .who{font-weight:800;color:var(--ink)}
+
+  /* steps */
+  .steps{display:grid;gap:14px;counter-reset:step}
+  @media (min-width:760px){ .steps{grid-template-columns:repeat(4,1fr)} }
+  .step{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;
+    width:36px;height:36px;border-radius:50%;background:var(--accent);color:#3a2703;font-weight:800;margin-bottom:12px}
+  .step h4{margin:0 0 6px;font-weight:800}
+  .step p{color:var(--muted);font-size:.93rem}
+
+  /* order form */
+  .order-grid{display:grid;gap:22px}
+  @media (min-width:900px){ .order-grid{grid-template-columns:1.15fr .85fr;align-items:start} }
+  form.order{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);display:grid;gap:16px}
+  .row2{display:grid;gap:16px}
+  @media (min-width:620px){ .row2{grid-template-columns:1fr 1fr} }
+  .summary{background:var(--surface2);border-radius:var(--radius);padding:22px;position:sticky;top:20px}
+  .summary h3{font-size:1.1rem;font-weight:800;margin-bottom:12px}
+  .summary dl{margin:0;display:grid;gap:10px;font-size:.95rem}
+  .summary .line{display:flex;justify-content:space-between;gap:16px}
+  .summary dt{color:var(--muted)}
+  .summary dd{margin:0;font-weight:700;text-align:right}
+  .summary .grand{border-top:1.5px dashed var(--line);padding-top:12px;margin-top:2px}
+  .summary .grand dd{font-family:"IBM Plex Mono",monospace;font-size:1.25rem;color:var(--brand)}
+  .summary p.note{color:var(--muted);font-size:.87rem;margin-top:14px}
+  .err{color:#c0392b;font-weight:700;font-size:.92rem;display:none}
+  @media (prefers-color-scheme: dark){ .err{color:#ff9a8a} }
+  .err.show{display:block}
+  .form-actions{display:grid;gap:10px}
+  @media (min-width:620px){ .form-actions{grid-template-columns:1.4fr 1fr} }
+  .copied{color:var(--wa);font-weight:700;font-size:.92rem;min-height:1.4em}
+
+  /* faq */
+  .faq{display:grid;gap:10px;max-width:780px}
+  details{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:4px 20px}
+  summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px;display:flex;align-items:center}
+  details p{color:var(--muted);padding:0 0 16px;font-size:.96rem}
+
+  footer{border-top:1.5px solid var(--line);margin-top:20px;padding:28px 0 10px;color:var(--muted);font-size:.92rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+  footer b{color:var(--ink)}
+
+  /* sticky mobile bar */
+  .sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);
+    border-top:1.5px solid var(--line);padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex;gap:12px;align-items:center}
+  .sticky-bar .from{font-size:.85rem;color:var(--muted);line-height:1.3}
+  .sticky-bar .from b{display:block;color:var(--ink);font-size:1rem}
+  .sticky-bar .btn{flex:1}
+  @media (min-width:900px){ .sticky-bar{display:none} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> Order lewat form — langsung nyambung ke WhatsApp</span>
+      <h1>Transkrip rapi, kata-kata menjual, bot kerja 24 jam. <span class="hl">Tinggal order.</span></h1>
+      <p class="lead">Tiga jasa digital dari Rizal untuk mahasiswa, peneliti, UMKM, dan pemilik channel: transkrip wawancara, copywriting, dan bot Telegram custom — harga jelas di depan, tanpa ribet.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="#order">Order Sekarang</a>
+        <a class="btn btn-ghost" href="#layanan">Lihat Paket &amp; Harga</a>
+      </div>
+      <div class="hero-points">
+        <span>DP 50%, lunas setelah hasil disetujui</span>
+        <span>Jadi 1–3 hari</span>
+        <span>Revisi minor termasuk</span>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phone-head">
+        <div class="avatar">R</div>
+        <div><b>Jasa Rizal</b><small>order &amp; tanya-tanya</small></div>
+      </div>
+      <div class="chat">
+        <div class="bubble them">Halo kak, mau transkrip wawancara skripsi 45 menit bisa?</div>
+        <div class="bubble me">Bisa kak. Audio bersih 1–2 pembicara masuk paket Basic <span class="price">Rp6.000/menit</span>, total <span class="price">Rp270.000</span>. Kirim filenya, 2 menit pertama saya kerjakan gratis dulu buat sampel.</div>
+        <div class="bubble them">Wah boleh. Kalau cocok lanjut full ya kak 🙏</div>
+        <div class="bubble me">Siap. Hasilnya DOCX rapi + label pembicara, selesai 2–3 hari.</div>
+      </div>
+      <div class="chat-note">Contoh percakapan order — order aslimu lewat form di bawah</div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pilih layanan &amp; paket</h2>
+      <p>Harga tiap paket tertulis jelas di bawah — dan selalu dikonfirmasi ulang di chat sebelum kamu DP. Kebutuhan khusus di luar paket? Tulis di form order, nanti dihitungkan dulu sebelum deal.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Layanan">
+      <button class="tab" role="tab" id="tab-transkrip" aria-selected="true" aria-controls="panel-transkrip">🎙️ Transkrip</button>
+      <button class="tab" role="tab" id="tab-copy" aria-selected="false" aria-controls="panel-copy">✍️ Copywriting</button>
+      <button class="tab" role="tab" id="tab-bot" aria-selected="false" aria-controls="panel-bot">🤖 Bot Telegram</button>
+    </div>
+
+    <!-- TRANSKRIP -->
+    <div class="panel" id="panel-transkrip" role="tabpanel" aria-labelledby="tab-transkrip">
+      <div class="panel-intro">
+        <h3>Rekaman wawancara jadi dokumen rapi</h3>
+        <p>Buat skripsi, tesis, FGD, rapat, dan podcast. Hasil ditranskrip dengan bantuan AI lalu <b>direview dan dirapikan manusia</b> — ejaan istilah, label pembicara, dan timestamp dicek, bukan hasil mentah mesin. File kamu rahasia dan dihapus setelah selesai.</p>
+        <span class="free-note">🎁 Sampel gratis: 2 menit pertama file kamu dikerjakan dulu — bayar hanya kalau cocok.</span>
+      </div>
+      <div class="cards">
+        <article class="card pop">
+          <span class="tag">Wawancara 1–2 pembicara</span>
+          <h4>Basic</h4>
+          <div class="price">Rp6.000 <small>/ menit audio</small></div>
+          <ul>
+            <li>Audio bersih, 1–2 pembicara</li>
+            <li>Teks rapi + label pembicara</li>
+            <li>Hasil DOCX + TXT</li>
+            <li>Selesai 2–3 hari</li>
+            <li>Revisi istilah/nama 1x</li>
+            <li>Minimum order 15 menit</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="transkrip-basic">Pilih Basic</button></div>
+        </article>
+        <article class="card">
+          <h4>Pro</h4>
+          <div class="price">Rp10.000 <small>/ menit audio</small></div>
+          <ul>
+            <li>FGD 3+ pembicara / audio berisik / campur bahasa</li>
+            <li>Timestamp tiap pergantian pembicara</li>
+            <li>Format tabel siap analisis (NVivo)</li>
+            <li>Hasil DOCX + TXT/SRT</li>
+            <li>Selesai 2 hari</li>
+            <li>Revisi istilah/nama 1x</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="transkrip-pro">Pilih Pro</button></div>
+        </article>
+        <article class="card">
+          <h4>Rush 24 Jam</h4>
+          <div class="price">+50% <small>dari paket</small></div>
+          <ul>
+            <li>Deadline mepet? Selesai dalam 24 jam</li>
+            <li>Berlaku untuk Basic maupun Pro</li>
+            <li>Prioritas antrean pengerjaan</li>
+            <li>Konfirmasi ketersediaan slot dulu via chat</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="transkrip-rush">Pilih Rush</button></div>
+        </article>
+      </div>
+
+      <div class="estimator">
+        <h4>Hitung estimasi biaya transkripmu</h4>
+        <p>Masukkan durasi rekaman — estimasi langsung keluar, termasuk DP 50%-nya.</p>
+        <div class="est-grid">
+          <label class="f">Durasi rekaman (menit)
+            <input type="number" id="est-minutes" min="1" max="10000" value="45" inputmode="numeric" />
+            <small>Minimum order 15 menit</small>
+          </label>
+          <div>
+            <label class="f" style="margin-bottom:7px">Paket</label>
+            <div class="seg" role="group" aria-label="Pilih paket transkrip">
+              <button type="button" id="est-basic" aria-pressed="true">Basic · 6rb/mnt</button>
+              <button type="button" id="est-pro" aria-pressed="false">Pro · 10rb/mnt</button>
+            </div>
+            <label class="check"><input type="checkbox" id="est-rush" /> Rush 24 jam (+50%)</label>
+          </div>
+          <div class="est-out" aria-live="polite">
+            <small>Estimasi total</small>
+            <div class="total" id="est-total">Rp270.000</div>
+            <div class="dp" id="est-dp">DP 50% = Rp135.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sample">
+        <h4>Contoh format hasil</h4>
+        <blockquote>
+          <p><span class="ts">[00:03:12]</span> <span class="who">Peneliti:</span> “Sejak kapan Bapak mulai usaha ini?”</p>
+          <p><span class="ts">[00:03:18]</span> <span class="who">Narasumber:</span> “Dari tahun 2019, awalnya cuma jualan online dari rumah…”</p>
+        </blockquote>
+      </div>
+    </div>
+
+    <!-- COPYWRITING -->
+    <div class="panel" id="panel-copy" role="tabpanel" aria-labelledby="tab-copy" hidden>
+      <div class="panel-intro">
+        <h3>Kata-kata yang menjual, tanpa klaim karangan</h3>
+        <p>Caption, deskripsi produk, naskah iklan, sampai copy landing page — ditulis dari brief produk aslimu: hook, benefit, dan CTA yang jelas. Klaim palsu (testimoni karangan, angka penjualan tanpa bukti) tidak kami buat.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h4>Caption Sosmed</h4>
+          <div class="price">Rp35.000 <small>/ caption</small></div>
+          <ul>
+            <li>Hook + isi + CTA + hashtag relevan</li>
+            <li>Maks. ±150 kata, jadi 1 hari</li>
+            <li>Paket 7 caption: <b>Rp199.000</b></li>
+            <li>Paket 30 caption + kalender posting: <b>Rp699.000</b></li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="copy-caption">Pilih Caption</button></div>
+        </article>
+        <article class="card">
+          <h4>Deskripsi Produk Marketplace</h4>
+          <div class="price">Rp49.000 <small>/ produk</small></div>
+          <ul>
+            <li>Judul + deskripsi 100–200 kata</li>
+            <li>Benefit dulu, fitur, spek, cara pakai, CTA</li>
+            <li>Jadi 1–2 hari, revisi 1x</li>
+            <li>5 produk <b>Rp199.000</b> · 10 produk <b>Rp349.000</b></li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="copy-deskripsi">Pilih Deskripsi</button></div>
+        </article>
+        <article class="card">
+          <h4>Naskah Iklan</h4>
+          <div class="price">Rp149.000 <small>/ 3 varian</small></div>
+          <ul>
+            <li>Meta / TikTok / Google Ads</li>
+            <li>Headline + primary text + CTA</li>
+            <li>3 sudut: masalah, benefit, promo</li>
+            <li>Siap A/B test, jadi 1–2 hari</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="copy-iklan">Pilih Naskah Iklan</button></div>
+        </article>
+        <article class="card">
+          <h4>Copy Landing Page</h4>
+          <div class="price">Rp499.000 <small>mulai dari</small></div>
+          <ul>
+            <li>Headline, masalah–solusi, benefit, FAQ, CTA</li>
+            <li>Pendek ±500 kata: <b>Rp499.000</b></li>
+            <li>Sales page 700–1.000 kata + riset ringan: <b>Rp899.000</b></li>
+            <li>Jadi 2–3 hari (copy saja, bukan desain web)</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="copy-landing">Pilih Landing Page</button></div>
+        </article>
+        <article class="card pop">
+          <span class="tag">Buat toko baru</span>
+          <h4>Bundel Launch UMKM</h4>
+          <div class="price">Rp499.000 <small>/ paket</small></div>
+          <ul>
+            <li>10 caption sosmed</li>
+            <li>5 deskripsi produk marketplace</li>
+            <li>3 varian naskah iklan</li>
+            <li>Satu gaya bahasa brand, jadi 3 hari</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="copy-bundel">Pilih Bundel</button></div>
+        </article>
+      </div>
+      <div class="sample">
+        <h4>Contoh caption (sampel)</h4>
+        <blockquote>
+          <p>Shalat lebih khusyuk, silaturahmi makin hangat. Sarung tenun kami ditenun rapi dengan motif klasik yang tidak lekang waktu — bahannya adem, tidak mudah kusut, dan nyaman dipakai seharian, dari masjid sampai acara keluarga.</p>
+          <p>Pilihan warna: navy, marun, hijau botol. Stok terbatas tiap motif — chat admin untuk cek warna favoritmu hari ini.</p>
+          <p class="mono" style="font-size:.85rem">#SarungTenun #SarungPria #BusanaMuslim #UMKMIndonesia</p>
+        </blockquote>
+      </div>
+      <div class="mini-list">
+        <p>Ketentuan: <b>DP 50%</b>, pelunasan setelah hasil disetujui · revisi minor 2x · rush 24 jam +50%.</p>
+        <p>Brief yang dibutuhkan: produk/jasa, target pembeli, harga &amp; promo asli, keunggulan yang bisa dibuktikan.</p>
+      </div>
+    </div>
+
+    <!-- BOT -->
+    <div class="panel" id="panel-bot" role="tabpanel" aria-labelledby="tab-bot" hidden>
+      <div class="panel-intro">
+        <h3>Bot Telegram milikmu sendiri, bukan sewa numpang platform</h3>
+        <p>Dibuat custom sesuai kebutuhan toko, channel, atau operasionalmu. Ada demo yang bisa dicoba dulu sebelum bayar, garansi bug 14 hari, dan revisi minor 2x.</p>
+      </div>
+      <div class="cards">
+        <article class="card pop">
+          <span class="tag">Ada demo</span>
+          <h4>Bot Toko</h4>
+          <div class="price">Rp199.000 <small>sekali bayar</small></div>
+          <ul>
+            <li>Katalog produk + keranjang</li>
+            <li>Checkout manual (QRIS/transfer + bukti ke admin)</li>
+            <li>Notifikasi order ke admin</li>
+            <li>Jadi 1–2 hari</li>
+            <li>Pro <b>Rp449.000</b>: QRIS otomatis, stok otomatis, voucher, broadcast, laporan harian</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="bot-toko">Pilih Bot Toko</button></div>
+        </article>
+        <article class="card">
+          <h4>Bot Channel / Garapan</h4>
+          <div class="price">Rp149.000 <small>sekali bayar</small></div>
+          <ul>
+            <li>Auto-post terjadwal ke channel</li>
+            <li>Tombol link + welcome message grup</li>
+            <li>Anti-link / anti-spam dasar</li>
+            <li>Pengingat jadwal</li>
+            <li>Pro <b>Rp349.000</b>: ambil data RSS/API, ringkasan otomatis, multi-channel</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="bot-channel">Pilih Bot Channel</button></div>
+        </article>
+        <article class="card">
+          <h4>Bot Admin / Operasional</h4>
+          <div class="price">Rp249.000 <small>sekali bayar</small></div>
+          <ul>
+            <li>Catat order / absensi / laporan via chat</li>
+            <li>Rekap rapi (file / Sheets)</li>
+            <li>Pengingat tagihan &amp; jadwal</li>
+            <li>Form isian bertahap, jadi 2–3 hari</li>
+            <li>Pro <b>Rp549.000</b>: integrasi Sheets/API, multi-admin, ekspor laporan</li>
+          </ul>
+          <div class="pick"><button type="button" data-pick="bot-admin">Pilih Bot Admin</button></div>
+        </article>
+      </div>
+      <div class="mini-list">
+        <p>Add-on <b>maintenance + hosting Rp35.000/bulan</b> — bot online 24 jam, perbaikan bug, ubah katalog/teks kecil. Tanpa maintenance, bot jalan di server kamu dan panduannya diberikan.</p>
+        <p>Beli putus source code: <b>+Rp1.000.000</b> dari harga paket. DP 50%, pelunasan setelah demo disetujui.</p>
+        <p>Tidak dikerjakan: bot judi, spam/auto-like/auto-follow, penipuan, bypass captcha/OTP. Bot toko hanya untuk produk legal milikmu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cara order</h2>
+      <p>Empat langkah, semuanya lewat chat — tidak perlu daftar akun apa pun.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>Isi form di bawah</h4><p>Pilih paket, ceritakan kebutuhanmu, lalu kirim — formnya langsung jadi pesan WhatsApp.</p></div>
+      <div class="step"><h4>Konfirmasi &amp; DP 50%</h4><p>Harga final dan deadline disepakati dulu di chat. Untuk transkrip, sampel 2 menit gratis dikerjakan sebelum kamu bayar.</p></div>
+      <div class="step"><h4>Pengerjaan 1–3 hari</h4><p>Progres bisa ditanyakan kapan saja. Revisi minor termasuk di semua paket.</p></div>
+      <div class="step"><h4>Setujui, lunas, terima</h4><p>Pelunasan setelah hasil (atau demo bot) kamu setujui. File hasil dikirim, file rekamanmu dihapus.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Form order</h2>
+      <p>Isi singkat saja — detail lengkapnya bisa menyusul di chat. Tombol kirim membuka WhatsApp dengan pesan order yang sudah terisi.</p>
+    </div>
+    <div class="order-grid">
+      <form class="order" id="order-form" novalidate>
+        <div class="row2">
+          <label class="f">Nama kamu *
+            <input type="text" id="f-nama" placeholder="cth. Sari" autocomplete="name" />
+          </label>
+          <label class="f">No. WhatsApp kamu <small>(opsional)</small>
+            <input type="text" id="f-wa" placeholder="08xxxxxxxxxx" inputmode="tel" autocomplete="tel" />
+          </label>
+        </div>
+        <label class="f">Paket yang diorder *
+          <select id="f-paket">
+            <option value="">— Pilih paket —</option>
+            <optgroup label="🎙️ Transkrip">
+              <option value="transkrip-basic">Transkrip Basic — Rp6.000/menit</option>
+              <option value="transkrip-pro">Transkrip Pro — Rp10.000/menit</option>
+              <option value="transkrip-rush">Transkrip Rush 24 Jam — +50%</option>
+            </optgroup>
+            <optgroup label="✍️ Copywriting">
+              <option value="copy-caption">Caption Sosmed — mulai Rp35.000</option>
+              <option value="copy-deskripsi">Deskripsi Produk — mulai Rp49.000</option>
+              <option value="copy-iklan">Naskah Iklan 3 Varian — Rp149.000</option>
+              <option value="copy-landing">Copy Landing Page — mulai Rp499.000</option>
+              <option value="copy-bundel">Bundel Launch UMKM — Rp499.000</option>
+            </optgroup>
+            <optgroup label="🤖 Bot Telegram">
+              <option value="bot-toko">Bot Toko — mulai Rp199.000</option>
+              <option value="bot-channel">Bot Channel — mulai Rp149.000</option>
+              <option value="bot-admin">Bot Admin — mulai Rp249.000</option>
+            </optgroup>
+            <option value="custom">Kebutuhan custom / belum yakin — tanya dulu</option>
+          </select>
+        </label>
+        <div class="row2">
+          <label class="f">Perkiraan jumlah / durasi <small>(cth. 45 menit, 7 caption)</small>
+            <input type="text" id="f-jumlah" placeholder="cth. 45 menit" />
+          </label>
+          <label class="f">Deadline <small>(opsional)</small>
+            <input type="date" id="f-deadline" />
+          </label>
+        </div>
+        <label class="f">Ceritakan kebutuhanmu *
+          <textarea id="f-detail" placeholder="cth. Transkrip wawancara skripsi 1 narasumber, audio dari HP cukup jelas. Atau: caption untuk toko sarung, target bapak-bapak 30–50 tahun…"></textarea>
+        </label>
+        <p class="err" id="form-err" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-wa">Kirim Order via WhatsApp</button>
+          <button type="button" class="btn btn-ghost" id="btn-copy">Salin Teks Order</button>
+        </div>
+        <p class="copied" id="copied-note" aria-live="polite"></p>
+      </form>
+
+      <aside class="summary" aria-live="polite">
+        <h3>Ringkasan order</h3>
+        <dl>
+          <div class="line"><dt>Paket</dt><dd id="s-paket">Belum dipilih</dd></div>
+          <div class="line"><dt>Jumlah / durasi</dt><dd id="s-jumlah">—</dd></div>
+          <div class="line"><dt>Deadline</dt><dd id="s-deadline">—</dd></div>
+          <div class="line grand"><dt>Estimasi</dt><dd id="s-harga">—</dd></div>
+        </dl>
+        <p class="note" id="s-note">Pilih paket untuk melihat estimasi. Harga final selalu dikonfirmasi di chat sebelum DP — tidak ada biaya siluman.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Sering ditanyakan</h2></div>
+    <div class="faq">
+      <details>
+        <summary>Transkripnya dikerjakan manusia atau AI?</summary>
+        <p>Kombinasi jujur: draft dibuat dengan bantuan AI, lalu direview dan dirapikan manusia — label pembicara, timestamp, dan ejaan istilah/nama dicek satu per satu. Makanya ada sampel gratis 2 menit: kamu bisa nilai kualitasnya sebelum bayar. File rekamanmu rahasia dan dihapus setelah order selesai.</p>
+      </details>
+      <details>
+        <summary>Bagaimana sistem pembayarannya?</summary>
+        <p>DP 50% setelah harga final dan deadline disepakati di chat, pelunasan setelah hasil (untuk bot: setelah demo) kamu setujui. Metode pembayaran (QRIS/transfer) diinfokan saat konfirmasi order.</p>
+      </details>
+      <details>
+        <summary>Berapa lama pengerjaannya?</summary>
+        <p>Caption 1 hari, deskripsi produk dan naskah iklan 1–2 hari, transkrip 2–3 hari (Pro 2 hari), bot 1–3 hari tergantung paket. Butuh lebih cepat? Opsi rush 24 jam tersedia dengan tambahan 50%, selama slotnya ada.</p>
+      </details>
+      <details>
+        <summary>Kalau hasilnya kurang cocok, bisa revisi?</summary>
+        <p>Bisa. Revisi minor termasuk: transkrip revisi istilah/nama 1x, copywriting revisi minor 2x, bot revisi minor 2x plus garansi bug 14 hari. Ganti konsep total dihitung order baru.</p>
+      </details>
+      <details>
+        <summary>Bot Telegramnya jalan di mana? Harus bayar bulanan?</summary>
+        <p>Tidak wajib. Bot bisa jalan di server kamu sendiri (panduan diberikan), atau ambil add-on maintenance + hosting Rp35.000/bulan supaya bot online 24 jam dan ada yang merawat. Botnya milikmu — bukan sewa di platform orang.</p>
+      </details>
+      <details>
+        <summary>Kebutuhanku tidak ada di paket, bisa?</summary>
+        <p>Bisa ditanyakan dulu — pilih opsi “Kebutuhan custom” di form dan ceritakan maunya. Kamu dapat hitungan harga dulu sebelum memutuskan, gratis. Yang tidak dikerjakan: judi, spam/auto-engagement, penipuan, klaim palsu, dan bypass captcha/OTP.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Jasa Rizal</b> — Transkrip · Copywriting · Bot Telegram</p>
+    <p>Order &amp; tanya-tanya lewat form di atas, langsung nyambung ke WhatsApp.</p>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <div class="from">Mulai dari<b>Rp6.000/menit</b></div>
+  <a class="btn btn-wa" href="#order">Order Sekarang</a>
+</div>
+
+<script>
+(function(){
+  var WA_NUMBER = "6285777073011";
+
+  var PACKAGES = {
+    "transkrip-basic": {name:"Transkrip Basic", price:"Rp6.000/menit", perMinute:6000, note:"Minimum 15 menit. Sampel 2 menit pertama gratis sebelum bayar."},
+    "transkrip-pro":   {name:"Transkrip Pro", price:"Rp10.000/menit", perMinute:10000, note:"Untuk FGD/berisik/campur bahasa, termasuk timestamp & format tabel."},
+    "transkrip-rush":  {name:"Transkrip Rush 24 Jam", price:"Paket +50%", note:"Sebutkan durasi & kondisi audio di detail — totalnya dihitungkan di chat."},
+    "copy-caption":    {name:"Caption Sosmed", price:"mulai Rp35.000", note:"7 caption Rp199.000 · 30 caption Rp699.000."},
+    "copy-deskripsi":  {name:"Deskripsi Produk Marketplace", price:"mulai Rp49.000/produk", note:"5 produk Rp199.000 · 10 produk Rp349.000."},
+    "copy-iklan":      {name:"Naskah Iklan 3 Varian", price:"Rp149.000", note:"Headline + primary text + CTA, 3 sudut berbeda."},
+    "copy-landing":    {name:"Copy Landing Page", price:"mulai Rp499.000", note:"Sales page 700–1.000 kata Rp899.000."},
+    "copy-bundel":     {name:"Bundel Launch UMKM", price:"Rp499.000", note:"10 caption + 5 deskripsi produk + 3 varian iklan."},
+    "bot-toko":        {name:"Bot Toko", price:"mulai Rp199.000", note:"Pro (QRIS otomatis dll.) Rp449.000. Ada demo untuk dicoba."},
+    "bot-channel":     {name:"Bot Channel / Garapan", price:"mulai Rp149.000", note:"Pro Rp349.000. Maintenance+hosting opsional Rp35.000/bulan."},
+    "bot-admin":       {name:"Bot Admin / Operasional", price:"mulai Rp249.000", note:"Pro Rp549.000. Garansi bug 14 hari."},
+    "custom":          {name:"Kebutuhan custom", price:"Dihitungkan dulu", note:"Ceritakan kebutuhanmu — kamu dapat estimasi harga sebelum deal, gratis."}
+  };
+
+  function rupiah(n){ return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function $(id){ return document.getElementById(id); }
+
+  /* Tabs */
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        $(t.getAttribute("aria-controls")).hidden = t !== tab;
+      });
+    });
+  });
+
+  /* Estimator transkrip */
+  var estRate = 6000;
+  function updateEstimate(){
+    var mins = parseInt($("est-minutes").value, 10);
+    if (isNaN(mins) || mins < 1) mins = 0;
+    var billable = Math.max(mins, 15);
+    var total = billable * estRate;
+    if ($("est-rush").checked) total = Math.round(total * 1.5);
+    $("est-total").textContent = mins ? rupiah(total) : "—";
+    $("est-dp").textContent = mins
+      ? "DP 50% = " + rupiah(Math.round(total/2)) + (mins < 15 ? " (dihitung minimum 15 menit)" : "")
+      : "Isi durasi rekamanmu";
+  }
+  function setEst(rate, basic){
+    estRate = rate;
+    $("est-basic").setAttribute("aria-pressed", basic ? "true" : "false");
+    $("est-pro").setAttribute("aria-pressed", basic ? "false" : "true");
+    updateEstimate();
+  }
+  $("est-basic").addEventListener("click", function(){ setEst(6000, true); });
+  $("est-pro").addEventListener("click", function(){ setEst(10000, false); });
+  $("est-minutes").addEventListener("input", updateEstimate);
+  $("est-rush").addEventListener("change", updateEstimate);
+  updateEstimate();
+
+  /* Form + ringkasan */
+  var sel = $("f-paket");
+  function parseMinutes(text){
+    var m = /(\d+(?:[.,]\d+)?)\s*(menit|min|mnt)/i.exec(text || "");
+    if (m) return parseFloat(m[1].replace(",", "."));
+    var h = /(\d+(?:[.,]\d+)?)\s*jam/i.exec(text || "");
+    if (h) return parseFloat(h[1].replace(",", ".")) * 60;
+    return null;
+  }
+  function estimateText(){
+    var pkg = PACKAGES[sel.value];
+    if (!pkg) return "—";
+    if (pkg.perMinute){
+      var mins = parseMinutes($("f-jumlah").value);
+      if (mins) return rupiah(Math.max(mins, 15) * pkg.perMinute);
+    }
+    return pkg.price;
+  }
+  function updateSummary(){
+    var pkg = PACKAGES[sel.value];
+    $("s-paket").textContent = pkg ? pkg.name : "Belum dipilih";
+    $("s-jumlah").textContent = $("f-jumlah").value.trim() || "—";
+    var d = $("f-deadline").value;
+    $("s-deadline").textContent = d
+      ? new Date(d + "T00:00:00").toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"long", year:"numeric"})
+      : "—";
+    $("s-harga").textContent = estimateText();
+    $("s-note").textContent = pkg
+      ? pkg.note + " Harga final dikonfirmasi di chat sebelum DP."
+      : "Pilih paket untuk melihat estimasi. Harga final selalu dikonfirmasi di chat sebelum DP — tidak ada biaya siluman.";
+  }
+  ["f-paket","f-jumlah","f-deadline"].forEach(function(id){
+    $(id).addEventListener("input", updateSummary);
+    $(id).addEventListener("change", updateSummary);
+  });
+  updateSummary();
+
+  /* Tombol pilih paket di kartu */
+  document.querySelectorAll("[data-pick]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      sel.value = btn.getAttribute("data-pick");
+      updateSummary();
+      $("order").scrollIntoView({behavior:"smooth"});
+      setTimeout(function(){ $("f-nama").focus({preventScroll:true}); }, 600);
+    });
+  });
+
+  /* Susun pesan order */
+  function buildMessage(){
+    var pkg = PACKAGES[sel.value];
+    var lines = [
+      "Halo kak, saya mau order jasa.",
+      "",
+      "Nama: " + $("f-nama").value.trim(),
+      "Paket: " + (pkg ? pkg.name + " (" + pkg.price + ")" : "-")
+    ];
+    var jumlah = $("f-jumlah").value.trim();
+    if (jumlah) lines.push("Jumlah/durasi: " + jumlah);
+    var est = estimateText();
+    if (est && est !== "—") lines.push("Estimasi dari website: " + est);
+    var d = $("f-deadline").value;
+    if (d) lines.push("Deadline: " + new Date(d + "T00:00:00").toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"}));
+    var wa = $("f-wa").value.trim();
+    if (wa) lines.push("No. WA saya: " + wa);
+    lines.push("", "Detail kebutuhan:", $("f-detail").value.trim());
+    return lines.join("\n");
+  }
+  function validate(){
+    var err = $("form-err");
+    var msg = "";
+    if (!$("f-nama").value.trim()) msg = "Isi nama kamu dulu ya.";
+    else if (!sel.value) msg = "Pilih paket yang mau diorder dulu ya.";
+    else if (!$("f-detail").value.trim()) msg = "Ceritakan sedikit kebutuhanmu biar bisa langsung dihitungkan.";
+    err.textContent = msg;
+    err.classList.toggle("show", !!msg);
+    return !msg;
+  }
+
+  $("order-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!validate()) return;
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage());
+    window.open(url, "_blank");
+  });
+
+  $("btn-copy").addEventListener("click", function(){
+    if (!validate()) return;
+    var text = buildMessage();
+    function done(){ $("copied-note").textContent = "✓ Teks order tersalin — tinggal tempel di chat WhatsApp."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ $("copied-note").textContent = "Gagal menyalin otomatis — pakai tombol WhatsApp saja ya."; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
